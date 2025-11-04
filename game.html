@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riddle Quest - Play Game</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .game-container {
+      width: 450px;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h2 {
+      color: gold;
+      font-size: 26px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    #question {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 20px 0;
+      color: #f1f1f1;
+      min-height: 60px;
+    }
+
+    input {
+      width: 70%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      text-align: center;
+      background: #c2c0c0;
+      color: #111;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background-color: #0805b8;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 8px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #032fb6;
+      transform: scale(1.05);
+    }
+
+    #feedback {
+      font-size: 18px;
+      margin-top: 10px;
+      height: 25px;
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    #scoreDisplay {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    footer {
+      color: #f5f3f3;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: gold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game-container">
+    <h2>🧠 Welcome, <span id="playerNameDisplay"></span>!</h2>
+
+    <p id="question">Loading your riddles...</p>
+
+    <input type="text" id="answer" placeholder="Type your answer here" />
+    <br />
+
+    <button id="submitBtn">Submit Answer</button>
+    <button id="endBtn" style="display: none;">End Game</button>
+
+    <p id="feedback"></p>
+    <p id="scoreDisplay">Score: 0</p>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Riddle Quest</span> | Play Smart, Think Sharp 🧩</p>
+  </footer>
+
+  <script>
+    let riddles = [];
+    let current = 0;
+    let score = 0;
+    let correctCount = 0;
+    let incorrectCount = 0;
+
+    const playerName =
+      new URLSearchParams(window.location.search).get("player") || "Player";
+    document.getElementById("playerNameDisplay").textContent = playerName;
+
+    async function loadRiddles() {
+      try {
+        const response = await fetch("http://localhost:8080/riddles");
+        if (!response.ok) throw new Error(`Server responded with ${response.status}`);
+        riddles = await response.json();
+        if (riddles.length > 0) showRiddle();
+        else document.getElementById("question").textContent = "⚠️ No riddles found on the server.";
+      } catch (error) {
+        document.getElementById("question").textContent = "⚠️ Error loading riddles.";
+        console.error("Failed to load riddles:", error);
+      }
+    }
+
+    function showRiddle() {
+      if (current < riddles.length) {
+        document.getElementById("question").textContent = riddles[current].question;
+        document.getElementById("answer").value = "";
+        document.getElementById("endBtn").style.display = "inline-block";
+      } else {
+        endGame();
+      }
+    }
+
+    // ✅ FIX: New clean() function to normalize both inputs and answers
+    function clean(text) {
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s]/g, ""); // removes punctuation like . , ! ? :
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      // ✅ FIX: Use clean() for both user and correct answer
+      const userAns = clean(document.getElementById("answer").value);
+      const correctAns = clean(riddles[current].answer);
+
+      const feedback = document.getElementById("feedback");
+      if (!userAns) return;
+
+      if (userAns === correctAns) {
+        feedback.textContent = "✅ Correct!";
+        score += 10;
+        correctCount++;
+      } else {
+        feedback.textContent = `❌ Wrong! Correct answer: ${riddles[current].answer}`;
+        incorrectCount++;
+      }
+
+      document.getElementById("scoreDisplay").textContent = `Score: ${score}`;
+      current++;
+
+      setTimeout(() => {
+        feedback.textContent = "";
+        showRiddle();
+      }, 1000);
+    });
+
+    document.getElementById("endBtn").addEventListener("click", endGame);
+
+    async function endGame() {
+      document.getElementById("submitBtn").disabled = true;
+      document.getElementById("endBtn").disabled = true;
+      document.getElementById("question").textContent = "🎮 Game Over!";
+      document.getElementById("feedback").textContent = `Final Score: ${score}`;
+
+      try {
+        await fetch("http://localhost:8080/submitScore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            player: playerName,
+            score: score,
+            correct: correctCount,
+            incorrect: incorrectCount
+          }),
+        });
+      } catch (error) {
+        console.error("❌ Failed to save score:", error);
+      }
+
+      setTimeout(() => {
+        window.location.href = `score.html?player=${encodeURIComponent(playerName)}&score=${score}&correct=${correctCount}&incorrect=${incorrectCount}`;
+      }, 2000);
+    }
+
+    loadRiddles();
+  </script>
+</body>
+</html>

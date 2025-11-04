@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Game Feedback</h1>
+    <p id="playerInfo"></p>
+    <p id="summary"></p>
+
+    <button id="scoreBtn">View Final Score</button>
+    <button onclick="window.location.href='index.html'">Play Again</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const player = params.get("player") || "Unknown";
+    const score = params.get("score") || 0;
+    const correct = params.get("correct") || 0;
+    const incorrect = params.get("incorrect") || 0;
+
+    document.getElementById("playerInfo").textContent = `Player: ${player}`;
+    document.getElementById("summary").textContent = `You answered ${correct} correctly and ${incorrect} incorrectly.`;
+
+    document.getElementById("scoreBtn").addEventListener("click", () => {
+      window.location.href = `score.html?player=${encodeURIComponent(player)}&score=${score}`;
+    });
+  </script>
+</body>
+</html>

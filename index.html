@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riddle Quest - Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: url('index.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .home-container {
+      width: 400px;
+      margin: 80px auto;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    button {
+      background-color: #0805b8;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #032fb6;
+      transform: scale(1.05);
+    }
+
+    .textbox {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .textbox input {
+      width: 70%;
+      padding: 14px;
+      background: #efe8e8;
+      border: none;
+      border-radius: 8px;
+      color: #1c1c1c;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .hero-content {
+      animation: fadeIn 2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 🔹 Animation for "Let's Start!" */
+    #startAnimation {
+      font-size: 2rem;
+      color: gold;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 30px;
+      opacity: 0;
+      display: none;
+    }
+
+    @keyframes startFade {
+      0% { opacity: 0; transform: scale(0.8); }
+      20% { opacity: 1; transform: scale(1.2); }
+      80% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    .show-animation {
+      display: block;
+      animation: startFade 2.5s ease forwards;
+    }
+
+    footer {
+      padding: 15px 0;
+      color: #ccc;
+      font-size: 14px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: gold;
+    }
+  </style>
+</head>
+
+<body>
+  <section id="hero">
+    <div class="hero-content">
+      <div class="container home-container">
+        <h1>🧩 Welcome to Riddle Quest!</h1>
+        <p>Test your brain with fun riddles and earn points!</p>
+
+        <div class="textbox">
+          <input type="text" id="playerName" placeholder="Enter your name" />
+        </div>
+
+        <button id="startBtn">Start Game</button>
+
+        <!-- ✨ Hidden animation text -->
+        <div id="startAnimation">✨ Let's Start! ✨</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span style="color:gold;">Riddle Quest</span> | Play Smart, Think Sharp 🧩</p>
+  </footer>
+
+  <script>
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const name = document.getElementById("playerName").value.trim();
+      if (!name) {
+        alert("Please enter your name to continue!");
+        return;
+      }
+
+      const anim = document.getElementById("startAnimation");
+      anim.style.display = "block";
+      anim.classList.add("show-animation");
+
+      // Hide input and button while animation plays
+      document.getElementById("playerName").style.display = "none";
+      document.getElementById("startBtn").style.display = "none";
+
+      // Wait 2.5 seconds, then go to the game
+      setTimeout(() => {
+        window.location.href = `game.html?player=${encodeURIComponent(name)}`;
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+body {
+  background: linear-gradient(135deg, #3a7bd5, #3a6073);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.home-container, .game-container, .score-container {
+  width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+button {
+  background-color: #00bfa6;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-top: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #008f7a;
+}
+
+#stars span {
+  font-size: 30px;
+  color: gold;
+  margin: 0 5px;
+}

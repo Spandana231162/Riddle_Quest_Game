@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Score</title>
+  <style>
+    body {
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      overflow-y: auto;
+    }
+    .score-container {
+      width: 900px;
+      max-width: 95%;
+      margin: 20px auto;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.8s ease;
+    }
+    h1 { color: gold; font-size: 28px; margin-bottom: 8px; }
+    #stars span { font-size: 26px; color: gold; margin: 0 4px; }
+    table {
+      margin: 12px auto;
+      border-collapse: collapse;
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 8px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+      color: #fff;
+    }
+    th { color: gold; font-weight: 600; }
+    tr:hover { background: rgba(255,255,255,0.02); }
+    .controls { margin: 10px 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    button {
+      background-color: #0805b8;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover { transform: translateY(-2px); opacity: 0.95; }
+    #charts { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+    .chart-card {
+      background: rgba(0,0,0,0.35);
+      padding: 12px;
+      border-radius: 10px;
+      width: 420px;
+      max-width: 95%;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    canvas { display:block; width:100% !important; height:240px !important; }
+    footer { color: white; text-align: center; padding: 10px; margin-top: 8px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="score-container">
+    <h1>🏆 Final Score</h1>
+    <p id="playerDisplay"></p>
+    <p id="finalScore"></p>
+    <div id="stars"></div>
+
+    <div class="controls">
+      <button onclick="window.location.href='index.html'">Continue</button>
+      
+    </div>
+
+    <h2 style="margin-top:10px; color:gold;">📊 Leaderboard (Today)</h2>
+    <table id="leaderboard">
+      <thead>
+        <tr>
+          <th>Rank</th><th>Player</th><th>Score</th><th>✅ Correct</th><th>❌ Incorrect</th><th>🕒 Time</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+
+    <div id="charts">
+      <div class="chart-card">
+        <h3 style="color:gold;">Leaderboard Comparison</h3>
+        <canvas id="leaderboardChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+    </div>
+
+  <!-- 🟢 Tableau Graph Section -->
+  <div class="chart-card" style="margin: 30px auto; width: 80%; background: rgba(0,0,0,0.75); border-radius: 10px; padding: 16px;">
+    <h2 style="color: gold; margin-bottom: 10px;">📈 Scores Comparison</h2>
+
+  <!-- 🟢 Tableau Graph: Scores Comparison -->
+<div class="tableauPlaceholder" id="viz1761753256773" style="position: relative;">
+  <noscript>
+    <a href="#">
+      <img 
+        alt="Scores Comparison Graph"
+        src="https://public.tableau.com/static/images/Bo/Book4_17617524245320/Sheet1/1_rss.png"
+        style="border: none;"
+      />
+    </a>
+  </noscript>
+
+  <object class="tableauViz" style="display: none;">
+    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+    <param name="embed_code_version" value="3" />
+    <param name="site_root" value="" />
+    <param name="name" value="Book4_17617524245320/Sheet1" />
+    <param name="tabs" value="no" />
+    <param name="toolbar" value="yes" />
+    <param name="static_image" value="https://public.tableau.com/static/images/Bo/Book4_17617524245320/Sheet1/1.png" />
+    <param name="animate_transition" value="yes" />
+    <param name="display_static_image" value="yes" />
+    <param name="display_spinner" value="yes" />
+    <param name="display_overlay" value="yes" />
+    <param name="display_count" value="yes" />
+    <param name="language" value="en-US" />
+    <param name="filter" value="publish=yes" />
+  </object>
+</div>
+
+<script type="text/javascript">
+  const divElement = document.getElementById("viz1761753256773");
+  const vizElement = divElement.getElementsByTagName("object")[0];
+  vizElement.style.width = "100%";
+  vizElement.style.height = (divElement.offsetWidth * 0.75) + "px";
+
+  const scriptElement = document.createElement("script");
+  scriptElement.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
+  vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+
+  <footer>
+    <p>© 2025 <span style="color:gold;">Riddle Quest</span> | Play Smart, Think Sharp 🧩</p>
+  </footer>
+
+  <script>
+    // ✅ Submit new score to backend
+    async function submitScore(player, score, correct, incorrect, timeSec) {
+      try {
+        await fetch("http://localhost:8080/submitScore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ player, score, correct, incorrect, timeSec })
+        });
+      } catch (err) {
+        console.warn("Error submitting score:", err);
+      }
+    }
+
+    // ✅ Load leaderboard from backend
+    async function loadScores() {
+      try {
+        const res = await fetch("http://localhost:8080/scores");
+        const data = await res.json();
+        renderLeaderboard(data);
+        renderChart(data);
+      } catch (err) {
+        console.error("Error loading scores:", err);
+      }
+    }
+
+    // 🧾 Render leaderboard table
+    function renderLeaderboard(data) {
+      const tbody = document.getElementById("leaderboardBody");
+      tbody.innerHTML = "";
+
+      // 🟡 Keep only the highest/latest entry per player
+      const uniquePlayers = {};
+      data.forEach((row) => {
+        if (!uniquePlayers[row.player] || row.score > uniquePlayers[row.player].score) {
+          uniquePlayers[row.player] = row;
+        }
+      });
+
+      const filtered = Object.values(uniquePlayers);
+      const sorted = filtered.sort((a, b) => b.score - a.score);
+
+      sorted.forEach((row, i) => {
+        const when = row.timestamp ? new Date(row.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : "-";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${row.player}</td>
+          <td>${row.score}</td>
+          <td>${row.correct || 0}</td>
+          <td>${row.incorrect || 0}</td>
+          <td><small style="color:gold;">${when}</small></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 📊 Render colorful bar chart with modified width
+    function renderChart(data) {
+      const ctx = document.getElementById("leaderboardChart").getContext("2d");
+
+      // 🟡 Keep one record per player (like table)
+      const uniquePlayers = {};
+      data.forEach((row) => {
+        if (!uniquePlayers[row.player] || row.score > uniquePlayers[row.player].score) {
+          uniquePlayers[row.player] = row;
+        }
+      });
+      const filtered = Object.values(uniquePlayers);
+
+      const names = filtered.map(r => r.player);
+      const scores = filtered.map(r => r.score);
+
+      // 🎨 Random color per player
+      const colors = names.map((_, i) => {
+        const hue = (i * 50) % 360;
+        return `hsl(${hue}, 85%, 55%)`;
+      });
+
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: names,
+          datasets: [{
+            label: "Scores",
+            data: scores,
+            backgroundColor: colors,
+            borderColor: "rgba(255,255,255,0.8)",
+            borderWidth: 1.5,
+            barThickness: 60,
+            maxBarThickness: 70
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    // 🟡 Main logic
+    window.onload = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const player = params.get("player") || "Player";
+      const score = parseInt(params.get("score")) || 0;
+      const correct = parseInt(params.get("correct")) || 0;
+      const incorrect = parseInt(params.get("incorrect")) || 0;
+      const timeSec = parseInt(params.get("time")) || 0;
+
+      document.getElementById("playerDisplay").textContent = `Player: ${player}`;
+      document.getElementById("finalScore").textContent = `Score: ${score}`;
+      for (let i = 0; i < Math.min(5, Math.ceil(score / 20)); i++) {
+        const star = document.createElement("span");
+        star.textContent = "⭐";
+        document.getElementById("stars").appendChild(star);
+      }
+
+      await submitScore(player, score, correct, incorrect, timeSec);
+      await loadScores();
+
+      document.getElementById("closeBtn").addEventListener("click", () => window.close());
+    };
+  </script>
+</body>
+</html>

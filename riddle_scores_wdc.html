@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Riddle Quest Scores</title>
+  <script src="https://connectors.tableau.com/libs/tableauwdc-2.3.latest.js"></script>
+  <script>
+    (() => {
+      const myConnector = tableau.makeConnector();
+
+      // 1️⃣ Schema
+      myConnector.getSchema = (schemaCallback) => {
+        const cols = [
+          { id: "player", dataType: tableau.dataTypeEnum.string },
+          { id: "score", dataType: tableau.dataTypeEnum.int },
+          { id: "correct", dataType: tableau.dataTypeEnum.int },
+          { id: "incorrect", dataType: tableau.dataTypeEnum.int },
+          { id: "timestamp", dataType: tableau.dataTypeEnum.datetime }
+        ];
+
+        const tableSchema = {
+          id: "riddleQuestScores",
+          alias: "Riddle Quest Player Scores",
+          columns: cols
+        };
+
+        schemaCallback([tableSchema]);
+      };
+
+      // 2️⃣ Fetch Data from Java Backend
+      myConnector.getData = (table, doneCallback) => {
+        fetch("http://localhost:8085/scores")
+          .then(res => res.json())
+          .then(data => {
+            const rows = data
+              // Filter out players with score 0 or missing
+              .filter(item => item && item.player && item.score > 0)
+              .map(item => ({
+                player: item.player,
+                score: item.score,
+                correct: item.correct || 0,
+                incorrect: item.incorrect || 0,
+                timestamp: item.timestamp
+              }));
+
+            table.appendRows(rows);
+            doneCallback();
+          })
+          .catch(err => {
+            console.error("❌ Error fetching data:", err);
+            doneCallback();
+          });
+      };
+
+      tableau.registerConnector(myConnector);
+
+      // 3️⃣ Button to Trigger Load
+      window.onload = () => {
+        document.getElementById("submitButton").addEventListener("click", () => {
+          tableau.connectionName = "Riddle Quest Scores";
+          tableau.submit();
+        });
+      };
+    })();
+  </script>
+</head>
+<body>
+  <h2>Riddle Quest Scores</h2>
+  <p>Click below to load scores of active players (only those who played).</p>
+  <button id="submitButton">Load Scores</button>
+</body>
+</html>
